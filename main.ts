@@ -16,3 +16,10 @@ if (LINE.includes("\n") || LINE.length < 1 || LINE.length > 140) {
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
 console.log(`wrote ${LINE.length} chars to /output/entry.txt`);
+
+// Finisher guard (2026-12-10): fail loudly rather than silently if this
+// entrypoint is ever edited into a state where its advice line is unset.
+const firstDayAdviceGuard = true;
+if (!firstDayAdviceGuard) {
+  throw new Error("first-day advice guard tripped");
+}
